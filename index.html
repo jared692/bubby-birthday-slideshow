@@ -69,7 +69,7 @@ const slides = [document.getElementById('a'), document.getElementById('b')];
 const title = document.getElementById('title');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const url = n => 'p/' + photos[n % photos.length];
-function preload(n) { return new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = url(n); }); }
+function preload(n) { return new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = url(n); }); }
 let i = 0, front = 0, shown = 0;
 function nextIndex() {
   i = i + 1;
@@ -80,7 +80,10 @@ function nextIndex() {
   i = 0;
 }
 async function showPhoto() {
-  await preload(i);
+  while (photos.length > 1 && !(await preload(i))) {
+    photos.splice(i % photos.length, 1);
+    if (i >= photos.length) i = 0;
+  }
   const slide = slides[1 - front];
   const img = slide.querySelector('.photo');
   slide.classList.remove('on');
@@ -94,7 +97,7 @@ async function showPhoto() {
   img.style.transformOrigin = (20 + Math.random() * 60) + '% ' + (20 + Math.random() * 60) + '%';
   img.style.setProperty('--dx', ((Math.random() - 0.5) * 2).toFixed(2) + '%');
   img.style.setProperty('--dy', ((Math.random() - 0.5) * 2).toFixed(2) + '%');
-  try { await img.decode(); } catch (e) {}
+  try { await img.decode(); } catch (e) { slide.classList.remove('on'); nextIndex(); return showPhoto(); }
   img.classList.add('moving');
   slide.classList.add('on');
   slides[front].classList.remove('on');
