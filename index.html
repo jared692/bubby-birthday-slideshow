@@ -3,46 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday Bubby</title>
+<title>Happy Birthday, Bubby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
-  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-        opacity: 0; transition: opacity 1s ease-in-out; image-orientation: from-image; }
-  img.on { opacity: 1; }
+  :root { --fade: 1.6s; --hold: 5s; }
+  html, body { margin: 0; height: 100%; background: #0b0a09; overflow: hidden; cursor: none; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity var(--fade) ease-in-out; overflow: hidden; }
+  .slide.on { opacity: 1; }
+  .slide .fill { position: absolute; inset: -8%; background-size: cover; background-position: center;
+                 filter: blur(42px) brightness(0.45) saturate(1.1); }
+  .slide .photo { position: absolute; inset: 4vmin; width: calc(100% - 8vmin); height: calc(100% - 8vmin);
+                  object-fit: contain; filter: drop-shadow(0 1.5vmin 4vmin rgba(0,0,0,0.55)); will-change: transform; }
+  .slide.on .photo { animation: drift calc(var(--hold) + var(--fade) * 2) linear forwards; }
+  @keyframes drift { from { transform: scale(var(--from, 1)) translate(0, 0); }
+                     to   { transform: scale(var(--zoom, 1.06)) translate(var(--dx, 0), var(--dy, 0)); } }
+  .vignette { position: absolute; inset: 0; pointer-events: none;
+              background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
+  .title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           text-align: center; color: #f4ead8; opacity: 0; transition: opacity 2s ease-in-out; pointer-events: none;
+           background: radial-gradient(ellipse at center, rgba(20,14,8,0.55) 0%, rgba(8,6,4,0.88) 75%); }
+  .title.on { opacity: 1; }
+  .title .kicker { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; text-transform: uppercase;
+                   letter-spacing: 0.55em; font-size: clamp(14px, 2.4vmin, 30px); margin-right: -0.55em; opacity: 0.85; }
+  .title .name { font-family: 'Pinyon Script', 'Snell Roundhand', cursive; font-size: clamp(64px, 17vmin, 220px);
+                 line-height: 1.05; margin: 1.2vmin 0 0.6vmin; color: #ead3a4; text-shadow: 0 0.4vmin 3vmin rgba(0,0,0,0.5); }
+  .title .rule { width: 14vmin; height: 1px; background: linear-gradient(90deg, transparent, #ead3a4, transparent); margin: 2vmin 0; }
+  .title .line { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 300;
+                 font-size: clamp(16px, 3vmin, 38px); opacity: 0.85; }
+  .title.on .name { animation: rise 3s ease-out both; }
+  @keyframes rise { from { transform: translateY(1.5vmin); letter-spacing: 0.04em; } to { transform: none; letter-spacing: 0; } }
 </style>
 </head>
 <body>
-<img id="a" alt=""><img id="b" alt="">
+<div class="slide" id="a"><div class="fill"></div><img class="photo" alt=""></div>
+<div class="slide" id="b"><div class="fill"></div><img class="photo" alt=""></div>
+<div class="vignette"></div>
+<div class="title" id="title">
+  <div class="kicker">Happy Birthday</div>
+  <div class="name">Bubby</div>
+  <div class="rule"></div>
+  <div class="line">with love, from all of us</div>
+</div>
 <script>
 const photos = ["001.jpg", "002.jpg", "003.jpg", "004.jpg", "005.jpg", "006.jpg", "007.jpg", "008.jpg", "009.jpg", "010.jpg", "011.jpg", "012.jpg", "013.jpg", "014.jpg", "015.jpg", "016.jpg", "017.jpg", "018.jpg", "019.jpg", "020.jpg", "021.jpg", "022.jpg", "023.jpg", "024.jpg", "025.jpg", "026.jpg", "027.jpg", "028.jpg", "029.jpg", "030.jpg", "031.jpg", "032.jpg", "033.jpg", "034.jpg", "035.jpg", "036.jpg", "037.jpg", "038.jpg", "039.jpg", "040.jpg", "041.jpg", "042.jpg", "043.jpg", "044.jpg", "045.jpg", "046.jpg", "047.jpg", "048.jpg", "049.jpg", "050.jpg", "051.jpg", "052.jpg", "053.jpg", "054.jpg", "055.jpg", "056.jpg", "057.jpg", "058.jpg", "059.jpg", "060.jpg", "061.jpg", "062.jpg", "063.jpg", "064.jpg", "065.jpg", "066.jpg", "067.jpg", "068.jpg", "069.jpg", "070.jpg", "071.jpg", "072.jpg", "073.jpg", "074.jpg", "075.jpg", "076.jpg", "077.jpg", "078.jpg", "079.jpg", "080.jpg", "081.jpg", "082.jpg", "083.jpg", "084.jpg", "085.jpg", "086.jpg", "087.jpg", "088.jpg", "089.jpg", "090.jpg", "091.jpg", "092.jpg", "093.jpg", "094.jpg", "095.jpg", "096.jpg", "097.jpg", "098.jpg", "099.jpg", "100.jpg", "101.jpg", "102.jpg", "103.jpg", "104.jpg", "105.jpg", "106.jpg", "107.jpg", "108.jpg", "109.jpg", "110.jpg", "111.jpg", "112.jpg", "113.jpg", "114.jpg", "115.jpg", "116.jpg", "117.jpg", "118.jpg", "119.jpg", "120.jpg", "121.jpg", "122.jpg", "123.jpg", "124.jpg", "125.jpg", "126.jpg", "127.jpg", "128.jpg", "129.jpg", "130.jpg", "131.jpg", "132.jpg", "133.jpg", "134.jpg", "135.jpg", "136.jpg", "137.jpg", "138.jpg", "139.jpg", "140.jpg", "141.jpg", "142.jpg", "143.jpg", "144.jpg", "145.jpg", "146.jpg", "147.jpg", "148.jpg", "149.jpg", "150.jpg", "151.jpg", "152.jpg", "153.jpg", "154.jpg", "155.jpg", "156.jpg", "157.jpg", "158.jpg", "159.jpg", "160.jpg", "161.jpg", "162.jpg", "163.jpg", "164.jpg", "165.jpg", "166.jpg", "167.jpg", "168.jpg", "169.jpg", "170.jpg", "171.jpg", "172.jpg", "173.jpg", "174.jpg", "175.jpg", "176.jpg", "177.jpg", "178.jpg", "179.jpg", "180.jpg", "181.jpg", "182.jpg", "183.jpg", "184.jpg", "185.jpg", "186.jpg", "187.jpg", "188.jpg", "189.jpg", "190.jpg", "191.jpg", "192.jpg", "193.jpg", "194.jpg", "195.jpg", "196.jpg", "197.jpg", "198.jpg", "199.jpg", "200.jpg", "201.jpg", "202.jpg", "203.jpg", "204.jpg", "205.jpg", "206.jpg", "207.jpg", "208.jpg", "209.jpg", "210.jpg", "211.jpg", "212.jpg", "213.jpg", "214.jpg", "215.jpg", "216.jpg", "217.jpg", "218.jpg", "219.jpg", "220.jpg", "221.jpg", "222.jpg", "223.jpg", "224.jpg", "225.jpg", "226.jpg", "227.jpg", "228.jpg", "229.jpg", "230.jpg", "231.jpg", "232.jpg", "233.jpg", "234.jpg", "235.jpg", "236.jpg", "237.jpg", "238.jpg", "239.jpg", "240.jpg", "241.jpg", "242.jpg", "243.jpg", "244.jpg", "245.jpg", "246.jpg", "247.jpg", "248.jpg", "249.jpg", "250.jpg", "251.jpg", "252.jpg", "253.jpg", "254.jpg", "255.jpg", "256.jpg", "257.jpg", "258.jpg", "259.jpg", "260.jpg", "261.jpg", "262.jpg", "263.jpg", "264.jpg", "265.jpg", "266.jpg", "267.jpg", "268.jpg", "269.jpg", "270.jpg", "271.jpg", "272.jpg", "273.jpg", "274.jpg", "275.jpg", "276.jpg", "277.jpg", "278.jpg", "279.jpg", "280.jpg", "281.jpg", "282.jpg", "283.jpg", "284.jpg", "285.jpg", "286.jpg", "287.jpg"];
-const HOLD = 4000;
+const HOLD = 5000, FADE = 1600, TITLE_EVERY = 25, TITLE_HOLD = 6500;
 function shuffle(list) {
   for (let k = list.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [list[k], list[j]] = [list[j], list[k]]; }
   return list;
 }
 shuffle(photos);
-const layers = [document.getElementById('a'), document.getElementById('b')];
-let i = 0, front = 0;
-function load(n) {
-  return new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(im.src); im.src = 'p/' + photos[n % photos.length]; });
-}
-async function show() {
-  const src = await load(i);
-  const back = layers[1 - front];
-  back.src = src;
-  if (back.decode) { try { await back.decode(); } catch (e) {} }
-  back.classList.add('on');
-  layers[front].classList.remove('on');
-  front = 1 - front;
+const slides = [document.getElementById('a'), document.getElementById('b')];
+const title = document.getElementById('title');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const url = n => 'p/' + photos[n % photos.length];
+function preload(n) { return new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = url(n); }); }
+let i = 0, front = 0, shown = 0;
+function nextIndex() {
   i = i + 1;
-  if (i >= photos.length) { const last = photos[photos.length - 1]; shuffle(photos); if (photos[0] === last) photos.push(photos.shift()); i = 0; }
-  load(i); load(i + 1);
-  setTimeout(show, HOLD);
+  if (i < photos.length) return;
+  const last = photos[photos.length - 1];
+  shuffle(photos);
+  if (photos[0] === last) photos.push(photos.shift());
+  i = 0;
+}
+async function showPhoto() {
+  await preload(i);
+  const slide = slides[1 - front];
+  const img = slide.querySelector('.photo');
+  slide.classList.remove('on');
+  void slide.offsetWidth;
+  img.src = url(i);
+  slide.querySelector('.fill').style.backgroundImage = 'url(' + url(i) + ')';
+  const zoomIn = Math.random() < 0.5;
+  img.style.setProperty('--from', zoomIn ? '1.0' : '1.07');
+  img.style.setProperty('--zoom', zoomIn ? '1.07' : '1.0');
+  img.style.transformOrigin = (20 + Math.random() * 60) + '% ' + (20 + Math.random() * 60) + '%';
+  img.style.setProperty('--dx', ((Math.random() - 0.5) * 2).toFixed(2) + '%');
+  img.style.setProperty('--dy', ((Math.random() - 0.5) * 2).toFixed(2) + '%');
+  try { await img.decode(); } catch (e) {}
+  slide.classList.add('on');
+  slides[front].classList.remove('on');
+  front = 1 - front;
+  nextIndex();
+  preload(i);
+}
+async function showTitle(hold) {
+  title.classList.add('on');
+  await wait(hold);
+  title.classList.remove('on');
+}
+async function run() {
+  document.fonts && await Promise.race([document.fonts.ready, wait(2500)]);
+  await showTitle(TITLE_HOLD);
+  while (true) {
+    await showPhoto();
+    shown++;
+    await wait(HOLD);
+    if (shown % TITLE_EVERY === 0) await showTitle(TITLE_HOLD - 1500);
+  }
 }
 document.addEventListener('click', () => {
   if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
 });
-show();
+run();
 </script>
 </body>
 </html>
