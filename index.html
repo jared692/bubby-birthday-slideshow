@@ -16,7 +16,7 @@
                  filter: blur(42px) brightness(0.45) saturate(1.1); }
   .slide .photo { position: absolute; inset: 4vmin; width: calc(100% - 8vmin); height: calc(100% - 8vmin);
                   object-fit: contain; filter: drop-shadow(0 1.5vmin 4vmin rgba(0,0,0,0.55)); will-change: transform; }
-  .slide.on .photo { animation: drift calc(var(--hold) + var(--fade) * 2) linear forwards; }
+  .photo.moving { animation: drift calc(var(--hold) + var(--fade) * 2) linear forwards; }
   @keyframes drift { from { transform: scale(var(--from, 1)) translate(0, 0); }
                      to   { transform: scale(var(--zoom, 1.06)) translate(var(--dx, 0), var(--dy, 0)); } }
   .vignette { position: absolute; inset: 0; pointer-events: none;
@@ -73,7 +73,8 @@ async function showPhoto() {
   const slide = slides[1 - front];
   const img = slide.querySelector('.photo');
   slide.classList.remove('on');
-  void slide.offsetWidth;
+  img.classList.remove('moving');
+  void img.offsetWidth;
   img.src = url(i);
   slide.querySelector('.fill').style.backgroundImage = 'url(' + url(i) + ')';
   const zoomIn = Math.random() < 0.5;
@@ -83,6 +84,7 @@ async function showPhoto() {
   img.style.setProperty('--dx', ((Math.random() - 0.5) * 2).toFixed(2) + '%');
   img.style.setProperty('--dy', ((Math.random() - 0.5) * 2).toFixed(2) + '%');
   try { await img.decode(); } catch (e) {}
+  img.classList.add('moving');
   slide.classList.add('on');
   slides[front].classList.remove('on');
   front = 1 - front;
